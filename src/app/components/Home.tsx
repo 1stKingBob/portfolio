@@ -6,98 +6,102 @@ import { Helmet } from "react-helmet-async";
 const CODE_TOPICS = [
   { id: "algorithms", label: "Algorithms" },
   { id: "systems", label: "Systems" },
-  { id: "discrete", label: "Discrete Math" },
+  { id: "datascience", label: "Data Science" },
   { id: "oop", label: "OOP" },
 ];
 
 const FINANCE_TOPICS = [
-  { id: "datascience", label: "Data Science" },
+  { id: "discrete", label: "Discrete Math" },
   { id: "statistics", label: "Statistics" },
   { id: "economics", label: "Economics" },
   { id: "optimization", label: "Optimization" },
 ];
 
 const CODE_ITEMS = [
-  // Data Structures and Algorithms
+  // COMP2123 - Data Structures and Algorithms
   { text: "O(n log n)", topic: "algorithms" },
-  { text: "Merge Sort", topic: "algorithms" },
-  { text: "Quick Sort", topic: "algorithms" },
-  { text: "Dijkstra's", topic: "algorithms" },
-  { text: "BFS/DFS", topic: "algorithms" },
-  { text: "DP[i][j]", topic: "algorithms" },
   { text: "T(n)=2T(n/2)+n", topic: "algorithms" },
-  { text: "AVL Trees", topic: "algorithms" },
-  { text: "Hash Tables", topic: "algorithms" },
+  { text: "Dijkstra's SSSP", topic: "algorithms" },
+  { text: "DP[i]=DP[i-1]+1", topic: "algorithms" },
+  { text: "BFS / DFS", topic: "algorithms" },
+  { text: "AVL: |h_L−h_R|≤1", topic: "algorithms" },
+  { text: "Kruskal's MST", topic: "algorithms" },
+  { text: "h(k) = k mod m", topic: "algorithms" },
+  { text: "Amortised O(1)", topic: "algorithms" },
 
-  // Computer Systems & OS
-  { text: "mov %eax, %ebx", topic: "systems" },
-  { text: "Cache Hit Ratio", topic: "systems" },
-  { text: "fork()", topic: "systems" },
-  { text: "TCP/IP Stack", topic: "systems" },
-  { text: "Page Faults", topic: "systems" },
-  { text: "Mutex Lock", topic: "systems" },
-  { text: "CPU Scheduling", topic: "systems" },
-  { text: "Memory Hierarchy", topic: "systems" },
+  // INFO1112 + ELEC1601 - OS, Networks, Computer Systems
+  { text: "TCP: SYN→SYN-ACK", topic: "systems" },
+  { text: "IP: 192.168.0.1/24", topic: "systems" },
+  { text: "CPU: fetch-decode-exec", topic: "systems" },
+  { text: "Two's complement", topic: "systems" },
+  { text: "Binary: 1010 = 10", topic: "systems" },
+  { text: "RAM vs Cache", topic: "systems" },
+  { text: "DNS lookup chain", topic: "systems" },
+  { text: "HTTP 200/404/500", topic: "systems" },
+  { text: "AES / TLS 1.3", topic: "systems" },
 
-  // Discrete Mathematics
-  { text: "∀x∈S: P(x)", topic: "discrete" },
-  { text: "P→Q ≡ ¬P∨Q", topic: "discrete" },
-  { text: "G=(V,E)", topic: "discrete" },
-  { text: "n! / (k!(n-k)!)", topic: "discrete" },
-  { text: "gcd(a,b)", topic: "discrete" },
-  { text: "∑ᵢ₌₁ⁿ i = n(n+1)/2", topic: "discrete" },
-  { text: "Proof by Induction", topic: "discrete" },
+  // INFO1113 + INFO1910 - OOP + Intro Programming
+  { text: "class A extends B", topic: "oop" },
+  { text: "@Override", topic: "oop" },
+  { text: "List<T> generic", topic: "oop" },
+  { text: "interface Iterable", topic: "oop" },
+  { text: "try/catch/finally", topic: "oop" },
+  { text: "Factory.create()", topic: "oop" },
+  { text: "MVC pattern", topic: "oop" },
+  { text: "instanceof check", topic: "oop" },
 
-  // Object-Oriented Programming
-  { text: "class extends", topic: "oop" },
-  { text: "interface", topic: "oop" },
-  { text: "polymorphism", topic: "oop" },
-  { text: "abstract class", topic: "oop" },
-  { text: "private/public", topic: "oop" },
-  { text: "inheritance", topic: "oop" },
-  { text: "encapsulation", topic: "oop" },
+  // DATA2001 - Data Science, Big Data & Data Variety
+  { text: "df.groupby().agg()", topic: "datascience" },
+  { text: "sklearn.fit(X, y)", topic: "datascience" },
+  { text: "MapReduce: map+reduce", topic: "datascience" },
+  { text: "HDFS block = 128MB", topic: "datascience" },
+  { text: "train_test_split(0.8)", topic: "datascience" },
+  { text: "k-fold CV, k=10", topic: "datascience" },
+  { text: "pd.read_csv(path)", topic: "datascience" },
+  { text: "precision / recall / F1", topic: "datascience" },
+  { text: "one-hot encoding", topic: "datascience" },
 ];
 
 const FINANCE_ITEMS = [
-  // Data Science & Big Data
-  { text: "df.groupby()", topic: "datascience" },
-  { text: "sklearn.fit(X,y)", topic: "datascience" },
-  { text: "MapReduce", topic: "datascience" },
-  { text: "Hadoop/Spark", topic: "datascience" },
-  { text: "Data Cleaning", topic: "datascience" },
-  { text: "Feature Engineering", topic: "datascience" },
-  { text: "train_test_split", topic: "datascience" },
-  { text: "Cross-Validation", topic: "datascience" },
+  // MATH1064 - Discrete Mathematics for Computation
+  { text: "∀x∈ℤ: x²≥0", topic: "discrete" },
+  { text: "P→Q ≡ ¬P∨Q", topic: "discrete" },
+  { text: "G=(V,E), |E|≤n²", topic: "discrete" },
+  { text: "n!/(k!(n−k)!)", topic: "discrete" },
+  { text: "gcd(a,b)=gcd(b, a mod b)", topic: "discrete" },
+  { text: "∑ᵢ₌₁ⁿ i = n(n+1)/2", topic: "discrete" },
+  { text: "Strong Induction", topic: "discrete" },
+  { text: "RSA: mᵉ mod n", topic: "discrete" },
+  { text: "Pigeonhole Principle", topic: "discrete" },
 
-  // Statistics & Probability (Foundations of Data Science)
-  { text: "P(A|B) = P(B|A)P(A)/P(B)", topic: "statistics" },
-  { text: "μ = E[X]", topic: "statistics" },
-  { text: "σ² = Var(X)", topic: "statistics" },
-  { text: "CLT: X̄→N(μ,σ²/n)", topic: "statistics" },
-  { text: "Hypothesis Testing", topic: "statistics" },
-  { text: "p-value < α", topic: "statistics" },
-  { text: "Confidence Interval", topic: "statistics" },
-  { text: "Regression: ŷ=β₀+β₁x", topic: "statistics" },
-  { text: "χ² Test", topic: "statistics" },
+  // DATA1901 - Foundations of Data Science (Advanced)
+  { text: "P(A|B)=P(B|A)P(A)/P(B)", topic: "statistics" },
+  { text: "E[X]=∑x·P(X=x)", topic: "statistics" },
+  { text: "σ²=E[X²]−(E[X])²", topic: "statistics" },
+  { text: "CLT: X̄~N(μ,σ²/n)", topic: "statistics" },
+  { text: "H₀ rejected: p<0.05", topic: "statistics" },
+  { text: "ŷ=β₀+β₁x+ε", topic: "statistics" },
+  { text: "IQR = Q3−Q1", topic: "statistics" },
+  { text: "χ²=∑(O−E)²/E", topic: "statistics" },
 
-  // Economics for Business
-  { text: "Supply = Demand", topic: "economics" },
-  { text: "MR = MC", topic: "economics" },
-  { text: "Elasticity = %ΔQ/%ΔP", topic: "economics" },
-  { text: "Consumer Surplus", topic: "economics" },
-  { text: "Nash Equilibrium", topic: "economics" },
-  { text: "Opportunity Cost", topic: "economics" },
-  { text: "Utility Maximization", topic: "economics" },
+  // BUSS1040 - Economics for Business Decision Making
+  { text: "MR=MC → profit max", topic: "economics" },
+  { text: "Ed = %ΔQ/%ΔP", topic: "economics" },
+  { text: "CS=∫(WTP−P)dQ", topic: "economics" },
+  { text: "Nash: no deviation", topic: "economics" },
+  { text: "GDP=C+I+G+(X−M)", topic: "economics" },
+  { text: "Deadweight Loss", topic: "economics" },
+  { text: "MPL=∂Y/∂L", topic: "economics" },
 
-  // Mathematics & Optimization
-  { text: "∇f(x) = 0", topic: "optimization" },
-  { text: "∂²f/∂x² > 0", topic: "optimization" },
-  { text: "Lagrange Multiplier", topic: "optimization" },
-  { text: "Linear Programming", topic: "optimization" },
-  { text: "∫ₐᵇ f(x)dx", topic: "optimization" },
-  { text: "lim(x→∞) f(x)", topic: "optimization" },
-  { text: "Matrix Multiplication", topic: "optimization" },
-  { text: "Eigenvalues λ", topic: "optimization" },
+  // MATH1061 - Mathematics 1A (Calculus + Linear Algebra)
+  { text: "∫ₐᵇ f(x)dx=F(b)−F(a)", topic: "optimization" },
+  { text: "lim(h→0)[f(x+h)−f(x)]/h", topic: "optimization" },
+  { text: "Taylor: ∑fⁿ(a)/n!(x−a)ⁿ", topic: "optimization" },
+  { text: "det(A)=ad−bc", topic: "optimization" },
+  { text: "Av=λv (eigenvector)", topic: "optimization" },
+  { text: "∂²f/∂x²>0 → min", topic: "optimization" },
+  { text: "e^(iθ)=cosθ+i·sinθ", topic: "optimization" },
+  { text: "L(x,λ)=f−λg", topic: "optimization" },
 ];
 
 function InteractivePanel() {
